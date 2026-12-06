@@ -1,11 +1,11 @@
 ---
-// Instagram bio için gizli link sayfası (/hirdavat).
+// Instagram bio için gizli link sayfası (/erdurhirdavat; /essh ve /hirdavat buraya yönlenir, public/_redirects).
 // Gizlilik: noindex+nofollow meta, public/_headers'ta X-Robots-Tag, sitemap'ten hariç (astro.config.mjs).
-// Sitenin hiçbir yerinden link verilmez; /admin'de görünmez. Linkler: src/data/hirdavat.json
+// Sitenin hiçbir yerinden link verilmez; /admin'de görünmez. Linkler: src/data/erdurhirdavat.json
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { S, safeUrl } from '../lib';
-import page from '../data/hirdavat.json';
+import page from '../data/erdurhirdavat.json';
 
 const dev = import.meta.env.DEV;
 const mapsQuery = ((S.contact as Record<string, any>).mapsQuery || '').trim();
@@ -29,8 +29,9 @@ const links = all.filter((l) => {
 ---
 <Base title={page.title} description={page.title} noindex nofollow bare>
   <div class="linkpage">
-    <div class="linkpage-logo"><Logo link={false} /></div>
-    <h1 class="linkpage-title">{page.title}</h1>
+    <!-- Ana logo: Erdur Sulama Sistemleri & Hırdavat; alt logo: sahibi erdur group -->
+    <h1 class="linkpage-brand"><img src="/brand/essh-logo.png" alt={page.title} width="600" height="189" decoding="async" /></h1>
+    <div class="linkpage-sublogo"><Logo link={false} label="erdur group" /></div>
     <ul class="linkpage-list">
       {links.map((l) => (
         <li>
