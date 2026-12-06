@@ -13,6 +13,9 @@ interface Props {
   type?: 'website' | 'article';
   published?: Date;
   noindex?: boolean;
+  nofollow?: boolean;
+  /** Başlık, alt bilgi ve site içi linkler olmadan, kendi başına duran sayfa. */
+  bare?: boolean;
   home?: boolean;
   bodyClass?: string;
 }
@@ -24,6 +27,8 @@ const {
   type = 'website',
   published,
   noindex = false,
+  nofollow = false,
+  bare = false,
   home = false,
   bodyClass = '',
 } = Astro.props;
@@ -46,7 +51,7 @@ const ogImage = new URL(image, Astro.site).toString();
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#000000" />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content={nofollow ? 'noindex, nofollow' : 'noindex'} />}
     <link rel="alternate" type="application/rss+xml" title="Erdur Group Yazıları" href="/rss.xml" />
     <meta property="og:site_name" content={SITE} />
     <meta property="og:locale" content="tr_TR" />
@@ -60,10 +65,16 @@ const ogImage = new URL(image, Astro.site).toString();
     <slot name="head" />
   </head>
   <body class={bodyClasses}>
-    <a class="skip" href="#icerik">İçeriğe geç</a>
-    <Header home={home} />
-    <main id="icerik"><slot /></main>
-    <Footer />
-    <script is:inline src="/header-scroll.js" defer></script>
+    {bare ? (
+      <main id="icerik"><slot /></main>
+    ) : (
+      <>
+        <a class="skip" href="#icerik">İçeriğe geç</a>
+        <Header home={home} />
+        <main id="icerik"><slot /></main>
+        <Footer />
+        <script is:inline src="/header-scroll.js" defer></script>
+      </>
+    )}
   </body>
 </html>

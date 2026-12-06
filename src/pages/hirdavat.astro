@@ -1,0 +1,45 @@
+---
+// Instagram bio için gizli link sayfası (/hirdavat).
+// Gizlilik: noindex+nofollow meta, public/_headers'ta X-Robots-Tag, sitemap'ten hariç (astro.config.mjs).
+// Sitenin hiçbir yerinden link verilmez; /admin'de görünmez. Linkler: src/data/hirdavat.json
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { S, safeUrl, waLink, telLink } from '../lib';
+import page from '../data/hirdavat.json';
+
+const dev = import.meta.env.DEV;
+const mapsQuery = ((S.contact as Record<string, any>).mapsQuery || '').trim();
+
+const all = [
+  ...page.links.map((l) => ({ label: l.label, href: safeUrl(l.url), ext: true })),
+  { label: 'WhatsApp', href: waLink(), ext: true },
+  { label: 'Ara', href: telLink(), ext: false },
+  { label: 'Konum', href: mapsQuery ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}` : '', ext: true },
+];
+
+// Aynı adres iki kez çıkmasın; boş linkler yayında gizlenir (geliştirmede yer tutucu olarak görünür).
+const seen = new Set<string>();
+const links = all.filter((l) => {
+  if (!l.href) return dev;
+  if (seen.has(l.href)) return false;
+  seen.add(l.href);
+  return true;
+});
+---
+<Base title={page.title} description={page.title} noindex nofollow bare>
+  <div class="linkpage">
+    <div class="linkpage-logo"><Logo link={false} /></div>
+    <h1 class="linkpage-title">{page.title}</h1>
+    <ul class="linkpage-list">
+      {links.map((l) => (
+        <li>
+          {l.href ? (
+            <a class="linkpage-btn" href={l.href} target={l.ext ? '_blank' : undefined} rel={l.ext ? 'noopener noreferrer' : undefined}>{l.label}</a>
+          ) : (
+            <span class="linkpage-btn is-empty">{l.label} · link bekleniyor</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

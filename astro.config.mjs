@@ -6,6 +6,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/markalar') })],
+  // /markalar ve gizli link sayfası /hirdavat sitemap'e girmez.
+  integrations: [sitemap({ filter: (page) => !page.includes('/markalar') && !/\/hirdavat(\.html)?\/?$/.test(page) })],
   devToolbar: { enabled: false },
 });
