@@ -1,9 +1,9 @@
 {
   "title": "ERDUR HIRDAVAT",
+  "whatsapp": "905061921562",
   "links": [
-    { "label": "Trendyol", "url": "" },
-    { "label": "Hepsiburada", "url": "" },
-    { "label": "N11", "url": "" },
-    { "label": "Amazon", "url": "" }
+    { "label": "Trendyol", "url": "https://www.trendyol.com/magaza/erdur-hirdavat-m-1338687" },
+    { "label": "Hepsiburada", "url": "https://www.hepsiburada.com/magaza/erdur-hirdavat" },
+    { "label": "N11", "url": "https://www.n11.com/magaza/erdurhirdavat" }
   ]
 }
