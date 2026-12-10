@@ -15,6 +15,7 @@ const wa = (page.whatsapp || '').replace(/\D/g, '');
 const all = [
   ...page.links.map((l) => ({ label: l.label, href: safeUrl(l.url), ext: true })),
   { label: 'WhatsApp', href: wa ? `https://wa.me/${wa}` : '', ext: true },
+  { label: 'WhatsApp Kanalı', href: safeUrl(page.whatsappChannel), ext: true },
   { label: 'Konum', href: mapsQuery ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}` : '', ext: true },
 ];
 
