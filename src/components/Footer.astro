@@ -3,6 +3,7 @@ const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap">
-    <span>© {year} erdur group <span aria-hidden="true">—</span> <a href="/yasal">yasal</a></span>
+    <span>© <span id="yil">{year}</span> erdur group <span aria-hidden="true">—</span> <a href="/yasal">yasal</a></span>
   </div>
 </footer>
+<script is:inline>document.getElementById('yil').textContent = new Date().getFullYear();</script>
