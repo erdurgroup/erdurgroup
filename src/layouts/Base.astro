@@ -22,7 +22,7 @@ interface Props {
 const SITE = 'Erdur Group';
 const {
   title,
-  description = 'Erdur Group: tarım, sulama ve tarım makineleri. Emirgazi, Konya.',
+  description = (S as any).seoDescription || 'Erdur Group: tarım, sulama ve tarım makineleri. Emirgazi, Konya.',
   image = '/og-default.png',
   type = 'website',
   published,
