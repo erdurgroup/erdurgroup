@@ -1,12 +1,7 @@
 ---
 title: erdurgroup
-description: |-
-  tarım değişiyor, biz de sahada onunla birlikte değişiyoruz.
-  doğru bilgiyi tarlaya, suyu köke, makineyi işe taşıyoruz.
-  erdur group, her daim üreticinin yanında.
+description: toprağa sistem ekiyoruz.
 date: 2026-11-12
 draft: false
 ---
-tarım değişiyor, biz de sahada onunla birlikte değişiyoruz.
-doğru bilgiyi tarlaya, suyu köke, makineyi işe taşıyoruz.
-erdur group, her daim üreticinin yanında.
+bu yolda hiçbir şey değişmeden önce bir şey değişir: bakış. erdur group, tarım ve teknolojinin bütünleşme sürecini farklı bir boyuta taşımak için kuruldu. toprağın bilgisini, sistemin disiplinini ve yazılımın gücünü tek çatıda topluyor; bu alanı sahiplenmeye, sınırlarını yeniden çizmeye geldi. çok yakında buradayız.
